@@ -1,0 +1,39 @@
+import React from "react";
+import { Avatar, AvatarImage, AvatarFallback } from "@radix-ui/react-avatar";
+import { USERS } from "@/db/dummy"; 
+import { Info, X } from "lucide-react";
+import { useSelectedUser } from "@/store/useSelectedUser";
+
+const ChatTopbar = () => {
+  const {selectedUser, setSelectedUser}=useSelectedUser();
+
+  return (
+    <div className="w-full h-20 flex p-4 justify-between items-center border-b">
+      {/* Left Side: User Info */}
+      <div className="flex items-center gap-2">
+        <Avatar className="flex justify-center items-center w-10 h-10">
+          <AvatarImage
+            src={selectedUser?.image || "/user-placeholder.png"}
+            alt='User Image'
+            className="w-10 h-10 object-cover rounded-full"
+          />
+          <AvatarFallback>
+            {selectedUser?.name?.[0] || "U"}
+          </AvatarFallback>
+        </Avatar>
+        <span className="font-medium">{selectedUser.name}</span>
+      </div>
+
+      {/* Right Side: Icons horizontally */}
+      <div className="flex flex-row gap-2 items-center">
+        <Info className="text-muted-foreground cursor-pointer hover:text-primary" />
+        <X 
+        className="text-muted-foreground cursor-pointer hover:text-primary"
+        onClick={()=>setSelectedUser(null)}
+         />
+      </div>
+    </div>
+  );
+};
+
+export default ChatTopbar;
