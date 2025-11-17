@@ -59,7 +59,8 @@ const MessageList = () => {
                 message.senderId === currentUser?.id ? "items-end" : "items-start"
               )}
             >
-              <div className='flex gap-3 items-center'>
+              lhjoshdoihfoish
+              {/* <div className='flex gap-3 items-center'>
                 {message.senderId === selectedUser?.id && (
                   <Avatar className='flex justify-center items-center'>
                     <AvatarImage
@@ -88,7 +89,7 @@ const MessageList = () => {
                     />
                   </Avatar>
                 )}
-              </div>
+              </div> */}
             </motion.div>
           ))}
 
